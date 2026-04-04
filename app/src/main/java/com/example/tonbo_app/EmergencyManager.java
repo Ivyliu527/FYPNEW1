@@ -35,6 +35,11 @@ public class EmergencyManager {
         }
         return instance;
     }
+
+    /** 緊急位置分享回調接口 */
+    public interface EmergencyCallback {
+        void onComplete();
+    }
     
     /**
      * 觸發緊急求助（單一功能：直接撥打999）
@@ -58,6 +63,84 @@ public class EmergencyManager {
         
         // 記錄緊急事件
         logEmergencyEvent();
+    }
+    
+    /**
+     * 從預設緊急聯絡人中發送帶位置鏈接的短信。
+     * 若未配置聯絡人，將通過語音提示而不報錯。
+     */
+    public void sendEmergencyLocation(Context ctx,
+                                      String message,
+                                      EmergencyCallback onSuccess,
+                                      EmergencyCallback onError) {
+        try {
+            // 檢查短信權限
+            boolean hasSmsPermission = ContextCompat.checkSelfPermission(
+                    ctx,
+                    android.Manifest.permission.SEND_SMS
+            ) == PackageManager.PERMISSION_GRANTED;
+            if (!hasSmsPermission) {
+                Log.w(TAG, "缺少 SEND_SMS 權限，無法發送緊急位置短信");
+                if (ttsManager != null) {
+                    ttsManager.speak(
+                            "未授權短信權限，無法發送緊急位置。",
+                            "SMS permission denied, unable to send emergency location.",
+                            true
+                    );
+                }
+                if (onError != null) onError.onComplete();
+                return;
+            }
+
+            // 從偏好中讀取預設緊急聯絡人（格式：phone1,phone2,...）
+            android.content.SharedPreferences prefs =
+                    ctx.getSharedPreferences("emergency_settings", Context.MODE_PRIVATE);
+            String contactsRaw = prefs.getString("emergency_contacts", "");
+            if (contactsRaw == null) contactsRaw = "";
+            String[] parts = contactsRaw.split(",");
+            List<String> numbers = new ArrayList<>();
+            for (String p : parts) {
+                if (p != null) {
+                    String trimmed = p.trim();
+                    if (!trimmed.isEmpty()) {
+                        numbers.add(trimmed);
+                    }
+                }
+            }
+
+            if (numbers.isEmpty()) {
+                Log.w(TAG, "尚未配置緊急聯絡人");
+                if (ttsManager != null) {
+                    ttsManager.speak(
+                            "尚未設定緊急聯絡人，請先在設定中添加联系人。",
+                            "No emergency contacts configured. Please add them in settings first.",
+                            true
+                    );
+                }
+                if (onError != null) onError.onComplete();
+                return;
+            }
+
+            SmsManager smsManager = SmsManager.getDefault();
+            for (String number : numbers) {
+                try {
+                    ArrayList<String> partsMsg = smsManager.divideMessage(message);
+                    smsManager.sendMultipartTextMessage(number, null, partsMsg, null, null);
+                    Log.d(TAG, "已向緊急聯絡人發送位置短信: " + number);
+                } catch (Exception e) {
+                    Log.e(TAG, "發送緊急位置短信失敗: " + e.getMessage());
+                }
+            }
+
+            // 短音與震動反饋
+            if (vibrationManager != null) {
+                vibrationManager.vibrateSuccessPattern();
+            }
+            if (onSuccess != null) onSuccess.onComplete();
+        } catch (Exception e) {
+            Log.e(TAG, "sendEmergencyLocation 異常: " + e.getMessage());
+            if (onError != null) onError.onComplete();
+        }
     }
     
     /**

@@ -91,12 +91,23 @@
     <string name="travel_assistant_instruction_desc">出行協助使用說明</string>
     
     <!-- Travel Assistant Features -->
-    <string name="start_travel_voice">開始出行（語音）</string>
-    <string name="start_travel_voice_desc">開始出行語音功能按鈕</string>
+    <string name="start_travel_voice">开始出行</string>
+    <string name="start_travel_voice_desc">开始出行按钮</string>
+    <string name="say_destination_prompt">请说出你要去的位置</string>
+    <string name="say_destination_prompt_desc">说出目的地提示</string>
+    <string name="start_speaking">开始说话</string>
+    <string name="start_speaking_desc">开始说话按钮，点击后说出目的地</string>
+    <string name="end_speaking">结束说话</string>
+    <string name="end_speaking_desc">结束说话按钮</string>
+    <string name="recognition_result_label">识别结果</string>
+    <string name="recognition_result_hint">语音识别结果将显示在此，可编辑</string>
+    <string name="confirm_depart">确认出发</string>
     <string name="environment_recognition">前方環境識別</string>
     <string name="environment_recognition_desc">前方環境識別功能按鈕</string>
     <string name="emergency_assistance">緊急求助</string>
     <string name="emergency_assistance_desc">緊急求助功能按鈕</string>
+    <string name="contact_volunteer">联系志愿者</string>
+    <string name="contact_volunteer_desc">联系志愿者按钮</string>
     
     <!-- Voice Status -->
     <string name="voice_status_title">語音狀態</string>
@@ -445,4 +456,19 @@
     
     <!-- 志工訊息 -->
     <string name="volunteer_message">您好，我是視障人士，需要即時協助。</string>
+
+    <!-- StartTravel 候選按鈕多語言文本與無障礙描述 -->
+    <string name="candidate_first_cantonese">第一個</string>
+    <string name="candidate_second_cantonese">第二個</string>
+    <string name="candidate_third_cantonese">第三個</string>
+    <string name="candidate_first_mandarin">第一个</string>
+    <string name="candidate_second_mandarin">第二个</string>
+    <string name="candidate_third_mandarin">第三个</string>
+    <string name="candidate_first_english">First</string>
+    <string name="candidate_second_english">Second</string>
+    <string name="candidate_third_english">Third</string>
+
+    <string name="candidate_first_desc">第一個候選地點按鈕</string>
+    <string name="candidate_second_desc">第二個候選地點按鈕</string>
+    <string name="candidate_third_desc">第三個候選地點按鈕</string>
 </resources>

@@ -124,4 +124,9 @@
     <!-- Content Descriptions -->
     <string name="camera_preview_desc">相机预览画面</string>
     <string name="object_detection_overlay_desc">物体检测结果覆盖层，显示检测框和标签</string>
+
+    <!-- StartTravel 候選按鈕多語言文本與無障礙描述（普通話視角，實際文本由代碼控制） -->
+    <string name="candidate_first_desc">第一个候选地点按钮</string>
+    <string name="candidate_second_desc">第二个候选地点按钮</string>
+    <string name="candidate_third_desc">第三个候选地点按钮</string>
 </resources>
