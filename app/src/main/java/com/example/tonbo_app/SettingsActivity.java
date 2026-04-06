@@ -1,6 +1,7 @@
 package com.example.tonbo_app;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
@@ -37,6 +38,7 @@ public class SettingsActivity extends BaseAccessibleActivity {
     // 其他設定
     private Button resetSettingsButton;
     private Button testVoiceButton;
+    private Button switchRoleButton;
     
     private SharedPreferences preferences;
     private TTSManager ttsManager;
@@ -83,6 +85,7 @@ public class SettingsActivity extends BaseAccessibleActivity {
         // 其他設定
         resetSettingsButton = findViewById(R.id.resetSettingsButton);
         testVoiceButton = findViewById(R.id.testVoiceButton);
+        switchRoleButton = findViewById(R.id.switchRoleButton);
         
         // 返回按鈕（ImageButton，而非一般 Button）
         android.widget.ImageButton backButton = findViewById(R.id.backButton);
@@ -262,6 +265,14 @@ public class SettingsActivity extends BaseAccessibleActivity {
             vibrationManager.vibrateClick();
             showResetDialog();
         });
+
+        // 切換身份/清除身份
+        if (switchRoleButton != null) {
+            switchRoleButton.setOnClickListener(v -> {
+                vibrationManager.vibrateClick();
+                showSwitchRoleDialog();
+            });
+        }
     }
     
     private void updateSpeechTexts() {
@@ -506,6 +517,29 @@ public class SettingsActivity extends BaseAccessibleActivity {
         // 重置震動設定
         vibrationManager.setEnabled(true);
     }
+
+    private void showSwitchRoleDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.switch_role_clear_role))
+                .setMessage(getString(R.string.switch_role_confirm_message))
+                .setPositiveButton(getString(R.string.confirm), (dialog, which) -> {
+                    clearSavedRoleAndNavigate();
+                })
+                .setNegativeButton(getString(R.string.back), (dialog, which) -> {
+                    announceInfo(getString(R.string.reset_cancelled));
+                })
+                .show();
+    }
+
+    private void clearSavedRoleAndNavigate() {
+        SharedPreferences rolePreferences = getSharedPreferences("TonboRole", Context.MODE_PRIVATE);
+        rolePreferences.edit().remove("role").apply();
+
+        Intent intent = new Intent(this, RoleSelectionActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
     
     private void announceSettingChange(String message) {
         // 直接使用傳入的詳細訊息，不需要額外的英文訊息
@@ -688,6 +722,19 @@ public class SettingsActivity extends BaseAccessibleActivity {
                 text = "重置設定";
             }
             resetSettingsButton.setText(text);
+        }
+
+        Button switchRoleButton = findViewById(R.id.switchRoleButton);
+        if (switchRoleButton != null) {
+            String text;
+            if ("english".equals(currentLanguage)) {
+                text = "Switch/Clear Identity";
+            } else if ("mandarin".equals(currentLanguage)) {
+                text = "切换身份/清除身份";
+            } else {
+                text = "切換身份/清除身份";
+            }
+            switchRoleButton.setText(text);
         }
     }
     

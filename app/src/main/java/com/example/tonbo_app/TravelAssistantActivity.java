@@ -58,7 +58,7 @@ public class TravelAssistantActivity extends BaseAccessibleActivity {
         startTravelVoiceButton.setOnClickListener(v -> {
             vibrationManager.vibrateClick();
             Intent intent = new Intent(this, StartTravelActivity.class);
-            intent.putExtra("language", currentLanguage);
+            intent.putExtra("language", LocaleManager.getInstance(this).getCurrentLanguage());
             startActivity(intent);
         });
         

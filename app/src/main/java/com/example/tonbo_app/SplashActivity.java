@@ -3,6 +3,7 @@ package com.example.tonbo_app;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.widget.ImageView;
@@ -10,6 +11,9 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class SplashActivity extends AppCompatActivity {
+
+    private static final String PREF_NAME = "TonboRole";
+    private static final String KEY_ROLE = "role";
 
     private ImageView logoImage;
     private TextView appNameText;
@@ -39,18 +43,24 @@ public class SplashActivity extends AppCompatActivity {
     }
     
     private void checkLoginStatusAndNavigate() {
-        // 檢查手勢登入是否啟用
-        boolean gestureLoginEnabled = GestureManagementActivity.isGestureLoginEnabled(this);
-        
+        SharedPreferences preferences = getSharedPreferences(PREF_NAME, MODE_PRIVATE);
+        String role = preferences.getString(KEY_ROLE, null);
+
         Intent intent;
-        if (gestureLoginEnabled) {
-            // 如果啟用了手勢登入，跳轉到手勢輸入頁面
-            intent = new Intent(SplashActivity.this, GestureInputActivity.class);
+        if (role == null || role.trim().isEmpty()) {
+            intent = new Intent(SplashActivity.this, RoleSelectionActivity.class);
+        } else if ("volunteer".equals(role)) {
+            intent = new Intent(SplashActivity.this, VolunteerMainActivity.class);
         } else {
-            // 否則直接進入主頁
-            intent = new Intent(SplashActivity.this, MainActivity.class);
+            // user 角色保留原有手勢登入流程
+            boolean gestureLoginEnabled = GestureManagementActivity.isGestureLoginEnabled(this);
+            if (gestureLoginEnabled) {
+                intent = new Intent(SplashActivity.this, GestureInputActivity.class);
+            } else {
+                intent = new Intent(SplashActivity.this, MainActivity.class);
+            }
         }
-        
+
         startActivity(intent);
         finish();
     }

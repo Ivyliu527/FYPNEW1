@@ -325,6 +325,18 @@
                 android:backgroundTint="@null"
                 android:contentDescription="重置所有設定為預設值" />
 
+            <Button
+                android:id="@+id/switchRoleButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/switch_role_clear_role"
+                android:textSize="16sp"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/button_square_background"
+                android:backgroundTint="@null"
+                android:contentDescription="@string/switch_role_clear_role" />
+
         </LinearLayout>
 
             <!-- 底部間距 -->

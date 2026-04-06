@@ -195,7 +195,9 @@ public class StartTravelActivity extends BaseAccessibleActivity {
     protected void announcePageTitle() {
         if (!hasAnnouncedPageTitle && ttsManager != null) {
             hasAnnouncedPageTitle = true;
-            ttsManager.speak("开始出行，请说出目的地，例如：我要去天水围", "开始出行，请说出目的地，例如：我要去天水围", true);
+            ttsManager.speak("開始出行，請說出目的地，例如：我要去天水圍",
+                    "Start travel. Please say your destination, for example: I want to go to Tin Shui Wai.",
+                    true);
             new Handler(Looper.getMainLooper()).postDelayed(this::startListening, 2500);
         }
     }
@@ -755,24 +757,34 @@ public class StartTravelActivity extends BaseAccessibleActivity {
         String lang = LocaleManager.getInstance(this).getCurrentLanguage();
         switch (key) {
             case "say_destination_prompt":
+                if ("english".equals(lang)) return "Please say where you want to go";
                 return "mandarin".equals(lang) ? "请说出你要去的位置" : "請說出你要去的位置";
             case "voice_status_ready":
+                if ("english".equals(lang)) return "Ready";
                 return "mandarin".equals(lang) ? "就绪" : "就緒";
             case "voice_status_recognized":
+                if ("english".equals(lang)) return "Recognized";
                 return "mandarin".equals(lang) ? "已识别" : "已識別";
             case "confirm_depart":
+                if ("english".equals(lang)) return "Confirm departure";
                 return "mandarin".equals(lang) ? "确认出发" : "確認出發";
             case "please_enter_destination":
+                if ("english".equals(lang)) return "Please enter destination";
                 return "mandarin".equals(lang) ? "请输入目的地" : "請輸入目的地";
             case "location_permission_denied":
+                if ("english".equals(lang)) return "Location permission denied, cannot start navigation";
                 return "mandarin".equals(lang) ? "位置权限被拒绝，无法开始导航" : "位置權限被拒絕，無法開始導航";
             case "voice_status_getting_location":
+                if ("english".equals(lang)) return "Getting location...";
                 return "mandarin".equals(lang) ? "正在获取位置..." : "正在獲取位置...";
             case "voice_status_planning_route":
+                if ("english".equals(lang)) return "Planning route...";
                 return "mandarin".equals(lang) ? "正在规划路线..." : "正在規劃路線...";
             case "voice_status_navigating":
+                if ("english".equals(lang)) return "Navigating...";
                 return "mandarin".equals(lang) ? "导航中..." : "導航中...";
             case "voice_status_route_planned":
+                if ("english".equals(lang)) return "Route planned";
                 return "mandarin".equals(lang) ? "路线已规划" : "路線已規劃";
             default:
                 return getString(R.string.app_name);

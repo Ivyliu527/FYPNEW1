@@ -61,6 +61,14 @@
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".RoleSelectionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VolunteerMainActivity"
+            android:exported="false" />
             
         <!-- Document Currency Activity - 閱讀助手 -->
         <activity
